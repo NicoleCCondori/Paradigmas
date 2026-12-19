@@ -83,3 +83,23 @@ aku anio saludInicial = UnPersonaje{nombre="aku", anioPresente = anio,
 portalAlFuturoDesde anio = UnElemento "Magia" (mandarAlAnio anioFuturo) (aku anioFuturo.salud)
   where anioFuturo = anio + 2800
 
+-- Punto 4
+luchar :: Personaje -> Personaje -> (Personaje, Personaje)
+luchar atacante defensor
+  | estaMuerto atacante = (defensor, atacante)
+  | otherwise = luchar proxAtacante proxDefensor
+  where proxAtacante = usarElementos ataque defensor (elementos atacante)
+        proxDefensor = usarElementos defensa atacante (elementos atacante)
+
+usarElementos :: (Elemento -> Personaje -> Personaje) -> Personaje -> [Elemento] -> Personaje
+usarElementos funcion personaje elementos = foldl afectar personaje (map funcion elementos)
+
+afectar personaje funcion = funcion personaje
+
+-- Punto 5
+f x y z
+    | y 0 == z = map (fst.x z)
+    | otherwise = map (snd.x (y 0))
+
+f :: (Eq t1, Num t2) =>
+     (t1 -> a1 -> (a2, a2)) -> (t2 -> t1) -> t1 -> [a1] -> [a2]
